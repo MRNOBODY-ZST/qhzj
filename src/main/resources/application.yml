@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/qhzj_mysql
+    username: qhzj_admin
+    password: 20040919Zst-+
+  data:
+    mongodb:
+      host: localhost
+      username: qhzj-admin
+      password: 20040919Zst-+
+      database: qhzj-mongodb
+      port: 27017
+    redis:
+      host: localhost
+      port: 6379
+      username: default
+      password: 20040919Zst-+
+      database: 0
+  application:
+    name: qhzj
+#logging:
+#  level:
+#    root: warn
