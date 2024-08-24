@@ -8,6 +8,7 @@ public class QhzjApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(QhzjApplication.class, args);
+		System.out.println("Hello");
 	}
 
 }
