@@ -8,11 +8,11 @@ import org.apache.ibatis.annotations.Select;
 @Mapper
 public interface UserMapper {
 
-    @Select("SELECT * FROM user WHERE username=#{username}")
-    User findByUserName(String username);
+    @Select("SELECT * FROM user WHERE id=#{id}")
+    User findById(String id);
 
-    @Insert("INSERT INTO user(username,password,create_time,update_time) " +
-            "VALUES(#{username},#{encryptPassword}),now(),now()")
-    void addUser(String username, String encryptPassword);
+    @Insert("INSERT INTO user(id,username,password,uuid,create_time,update_time,email,role,status) " +
+            "VALUES(#{id},#{username},#{encryptPassword},#{uuid},now(),now(),#{email},#{role},#{status})")
+    void addUser(String id, String uuid, String username, String encryptPassword, String email, String role, Integer status);
 
 }

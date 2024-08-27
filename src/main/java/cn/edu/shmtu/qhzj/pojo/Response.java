@@ -1,26 +1,25 @@
 package cn.edu.shmtu.qhzj.pojo;
 
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
 
 @NoArgsConstructor
 @AllArgsConstructor
+@Data
 public class Response<T> {
     private Integer code;
     private String message;
     private T data;
-    private Long timestamp;
+    private LocalDateTime timestamp;
 
-    public static <E> Response<E> success() {
-        return new Response<>(0,"success",null,System.currentTimeMillis());
+    public static <T> Response<T> success(Integer code, String message, T data) {
+        return new Response<T>(code, message, data, LocalDateTime.now());
     }
 
-    public static <E> Response<E> success(E data) {
-        return new Response<>(0,"success",data,System.currentTimeMillis());
+    public static <T> Response<T> error(Integer code, String message) {
+        return new Response<T>(code, message, null, LocalDateTime.now());
     }
-
-    public static <E> Response<E> error(Integer code, String message, E data) {
-        return new Response<>(code,message,data,System.currentTimeMillis());
-    }
-
 }
