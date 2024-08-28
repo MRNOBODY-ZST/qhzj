@@ -16,10 +16,10 @@ public class Response<T> {
     private LocalDateTime timestamp;
 
     public static <T> Response<T> success(Integer code, String message, T data) {
-        return new Response<T>(code, message, data, LocalDateTime.now());
+        return new Response<>(code, message, data, LocalDateTime.now());
     }
 
     public static <T> Response<T> error(Integer code, String message) {
-        return new Response<T>(code, message, null, LocalDateTime.now());
+        return new Response<>(code, message, null, LocalDateTime.now());
     }
 }

@@ -1,0 +1,27 @@
+package cn.edu.shmtu.qhzj.utils;
+
+import com.auth0.jwt.JWT;
+import com.auth0.jwt.algorithms.Algorithm;
+
+import java.util.Date;
+import java.util.Map;
+import java.util.UUID;
+
+public class JwtUtils {
+    private static final String JWT_SECRET = UUID.randomUUID().toString();
+
+    public static String encode(Map<String, Object> claims) {
+        return JWT.create()
+                .withClaim("claims",claims)
+                .withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24 * 7))
+                .sign(Algorithm.HMAC256(JWT_SECRET));
+    }
+
+    public static Map<String, Object> decode(String token) {
+        return JWT.require(Algorithm.HMAC512(JWT_SECRET))
+                .build()
+                .verify(token)
+                .getClaim("claims")
+                .asMap();
+    }
+}
