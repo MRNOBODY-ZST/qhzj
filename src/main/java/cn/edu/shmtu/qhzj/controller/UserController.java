@@ -1,15 +1,17 @@
 package cn.edu.shmtu.qhzj.controller;
 
+import cn.edu.shmtu.qhzj.enumerate.RegexPattern;
 import cn.edu.shmtu.qhzj.pojo.Response;
-import cn.edu.shmtu.qhzj.pojo.ResponseCode;
+import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
 import cn.edu.shmtu.qhzj.pojo.User;
 import cn.edu.shmtu.qhzj.service.UserService;
 import cn.edu.shmtu.qhzj.utils.CryptoUtils;
 import cn.edu.shmtu.qhzj.utils.JwtUtils;
+import cn.edu.shmtu.qhzj.utils.ThreadUtils;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Pattern;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -21,11 +23,11 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @PostMapping(value = "/register")
-    public Response<Void> register(String id, String username, String password, String email, String role, Integer status) {
+    @PostMapping
+    public Response<Void> register(String id, String username, @Pattern(regexp = RegexPattern.PASSWORD) String password, @Email String email, String role) {
         User user = userService.findById(id);
         if (user == null) {
-            userService.register(id, username, password, email, role, status);
+            userService.register(id, username, password, email, role);
             return Response.success(ResponseCode.SUCCESS, "success", null);
         } else {
             return Response.error(ResponseCode.ERROR, "User Already Exists");
@@ -40,9 +42,34 @@ public class UserController {
         } else {
             Map<String, Object> claims = new HashMap<>();
             claims.put("id", id);
-            claims.put("username", user.getUsername());
             return Response.success(ResponseCode.SUCCESS, "success", JwtUtils.encode(claims));
         }
     }
 
+    @GetMapping
+    public Response<User> getUserInfo() {
+        Map<String, Object> claims = ThreadUtils.get();
+        String id = (String) claims.get("id");
+        if (id == null) {
+            return Response.error(ResponseCode.INVALID_CREDENTIALS, "Invalid token");
+        } else {
+            return Response.success(ResponseCode.SUCCESS, "success", userService.findById(id));
+        }
+    }
+
+    @PatchMapping
+    public Response<Void> updateUserInfo(@RequestBody User user) {
+        Map<String, Object> claims = ThreadUtils.get();
+        String id = (String) claims.get("id");
+        if (id == null) {
+            return Response.error(ResponseCode.INVALID_CREDENTIALS, "Invalid token");
+        } else if (userService.findById(id) == null) {
+            return Response.error(ResponseCode.ERROR, "Invalid user");
+        } else if (id.equals(user.getId())) {
+            userService.updateById(user);
+            return Response.success(ResponseCode.SUCCESS, "success", null);
+        } else {
+            return Response.error(ResponseCode.ERROR, "Invalid user");
+        }
+    }
 }

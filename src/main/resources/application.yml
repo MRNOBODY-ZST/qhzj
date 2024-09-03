@@ -19,6 +19,12 @@ spring:
       database: 0
   application:
     name: qhzj
+
+minio:
+  endpoint: http://localhost:9000
+  bucketName: qhzj
+  accessKey: EBthoTFE2q0VRIkRzgH1
+  secretKey: cqillU8lAkqIiq8PO94EB1hE6fr4WERPTlFt8unJ
 #logging:
 #  level:
 #    root: warn

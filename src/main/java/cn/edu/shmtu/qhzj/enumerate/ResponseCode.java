@@ -1,4 +1,4 @@
-package cn.edu.shmtu.qhzj.pojo;
+package cn.edu.shmtu.qhzj.enumerate;
 
 public class ResponseCode {
     public static final Integer SUCCESS = 200;
