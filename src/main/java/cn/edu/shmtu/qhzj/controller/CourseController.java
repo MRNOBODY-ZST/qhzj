@@ -1,0 +1,49 @@
+package cn.edu.shmtu.qhzj.controller;
+
+import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
+import cn.edu.shmtu.qhzj.pojo.Course;
+import cn.edu.shmtu.qhzj.pojo.Response;
+import cn.edu.shmtu.qhzj.service.CourseService;
+import cn.edu.shmtu.qhzj.utils.ThreadUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/course")
+public class CourseController {
+
+    @Autowired
+    private CourseService courseService;
+
+    @GetMapping
+    public Response<Course> getCourse(String course_id) {
+        return Response.success(ResponseCode.SUCCESS, "success", courseService.findById(course_id));
+    }
+
+    @PostMapping
+    public Response<Course> postCourse(Course course) {
+        Map<String, Object> claims = ThreadUtils.get();
+        String user_id = (String) claims.get("id");
+        String user_role = (String) claims.get("role");
+        if (user_role.equals("teacher")) {
+            courseService.insertCourse(course);
+            return Response.success(ResponseCode.SUCCESS, "success", course);
+        } else {
+            return Response.error(ResponseCode.ERROR, "Permission Denied");
+        }
+    }
+
+    @PatchMapping
+    public Response<Course> patchCourse(Course course) {
+        Map<String, Object> claims = ThreadUtils.get();
+        String user_role = (String) claims.get("role");
+        if (user_role.equals("teacher")) {
+            courseService.updateCourse(course);
+            return Response.success(ResponseCode.SUCCESS, "success", course);
+        } else {
+            return Response.error(ResponseCode.ERROR, "Permission Denied");
+        }
+    }
+}

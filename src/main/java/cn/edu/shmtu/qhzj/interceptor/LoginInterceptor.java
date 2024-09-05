@@ -20,6 +20,8 @@ public class LoginInterceptor implements HandlerInterceptor {
 
         if (authorization != null) {
             try {
+                // Decode authorization token
+                // Verify the token and get the claims
                 Map<String, Object> claims = JwtUtils.decode(authorization);
 
                 // !IMPORTANT

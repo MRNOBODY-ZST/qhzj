@@ -1,8 +1,8 @@
 package cn.edu.shmtu.qhzj.controller;
 
 import cn.edu.shmtu.qhzj.enumerate.RegexPattern;
-import cn.edu.shmtu.qhzj.pojo.Response;
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
+import cn.edu.shmtu.qhzj.pojo.Response;
 import cn.edu.shmtu.qhzj.pojo.User;
 import cn.edu.shmtu.qhzj.service.UserService;
 import cn.edu.shmtu.qhzj.utils.CryptoUtils;
@@ -42,6 +42,7 @@ public class UserController {
         } else {
             Map<String, Object> claims = new HashMap<>();
             claims.put("id", id);
+            claims.put("role", user.getRole());
             return Response.success(ResponseCode.SUCCESS, "success", JwtUtils.encode(claims));
         }
     }

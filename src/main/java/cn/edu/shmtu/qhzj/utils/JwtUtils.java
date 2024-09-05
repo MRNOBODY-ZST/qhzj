@@ -16,7 +16,7 @@ public class JwtUtils {
     public static String encode(Map<String, Object> claims) {
         log.info(JWT_SECRET);
         return JWT.create()
-                .withClaim("claims",claims)
+                .withClaim("claims", claims)
                 .withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
                 .sign(Algorithm.HMAC512(JWT_SECRET));
     }

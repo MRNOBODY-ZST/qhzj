@@ -10,7 +10,6 @@ import jakarta.validation.constraints.Pattern;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
@@ -26,14 +25,12 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void register(String id, String username, @Pattern(regexp = RegexPattern.PASSWORD) String password, @Email String email, String role) {
-        User user = new User();
-        user = new User(id, UUID.randomUUID().toString(), username, null,CryptoUtils.md5Encryption(password), email, role, "1", LocalDateTime.now(), LocalDateTime.now());
+        User user = new User(id, UUID.randomUUID().toString(), username, null, CryptoUtils.md5Encryption(password), email, role, "1", null, null);
         userMapper.insert(user);
     }
 
     @Override
     public void updateById(User user) {
-        user.setUpdateTime(LocalDateTime.now());
         userMapper.updateById(user);
     }
 }

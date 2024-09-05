@@ -10,9 +10,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @MapperScan("cn.edu.shmtu.qhzj.mapper")
 public class QhzjApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(QhzjApplication.class, args);
-		log.info("Hello World!");
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(QhzjApplication.class, args);
+        log.info("Hello World!");
+    }
 
 }
