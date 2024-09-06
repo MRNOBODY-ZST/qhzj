@@ -6,7 +6,7 @@ import cn.edu.shmtu.qhzj.pojo.Response;
 import cn.edu.shmtu.qhzj.pojo.User;
 import cn.edu.shmtu.qhzj.service.UserService;
 import cn.edu.shmtu.qhzj.utils.CryptoUtils;
-import cn.edu.shmtu.qhzj.utils.JwtUtils;
+import cn.edu.shmtu.qhzj.utils.JWTUtils;
 import cn.edu.shmtu.qhzj.utils.ThreadUtils;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;
@@ -43,7 +43,7 @@ public class UserController {
             Map<String, Object> claims = new HashMap<>();
             claims.put("id", id);
             claims.put("role", user.getRole());
-            return Response.success(ResponseCode.SUCCESS, "success", JwtUtils.encode(claims));
+            return Response.success(ResponseCode.SUCCESS, "success", JWTUtils.encode(claims));
         }
     }
 

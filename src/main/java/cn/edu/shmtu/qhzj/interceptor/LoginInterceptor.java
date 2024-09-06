@@ -1,6 +1,6 @@
 package cn.edu.shmtu.qhzj.interceptor;
 
-import cn.edu.shmtu.qhzj.utils.JwtUtils;
+import cn.edu.shmtu.qhzj.utils.JWTUtils;
 import cn.edu.shmtu.qhzj.utils.ThreadUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -22,7 +22,7 @@ public class LoginInterceptor implements HandlerInterceptor {
             try {
                 // Decode authorization token
                 // Verify the token and get the claims
-                Map<String, Object> claims = JwtUtils.decode(authorization);
+                Map<String, Object> claims = JWTUtils.decode(authorization);
 
                 // !IMPORTANT
                 // claims reuse for optimization
