@@ -25,7 +25,6 @@ public class CourseController {
     @PostMapping
     public Response<Course> postCourse(Course course) {
         Map<String, Object> claims = ThreadUtils.get();
-        String user_id = (String) claims.get("id");
         String user_role = (String) claims.get("role");
         if (user_role.equals("teacher")) {
             courseService.insertCourse(course);

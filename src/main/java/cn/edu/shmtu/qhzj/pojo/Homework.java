@@ -1,7 +1,14 @@
 package cn.edu.shmtu.qhzj.pojo;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Homework {
     private String id;
     private String courseId;
