@@ -32,7 +32,7 @@
 打开设置，搜索Windows功能（打开启用或者关闭Windows功能），并勾选Hyper-V，
 
 打开Windows Terminal( PowerShell )，运行以下命令
-```powershell
+```ps
 wsl --install
 wsl --list --online
 ```
@@ -63,7 +63,7 @@ openSUSE-Tumbleweed             openSUSE Tumbleweed
 推荐DNS服务器：
 1. 223.5.5.5 (Main)
 2. 223.6.6.6 (Backup)
-```powershell
+```ps
 wsl --install -d Ubuntu-24.04
 ```
 在进度条结束后，自行设置UNIX系统名和密码，密码在之后的安装中会用到
@@ -74,7 +74,7 @@ wsl --install -d Ubuntu-24.04
 
 #### a. 更新软件包
 登录进入Ubuntu 24.04 LTS的Console之后，我们先要更新一下系统自带的软件包们
-```Shell
+```bash
 sudo apt update && sudo apt upgrade
 ```
 系统会让你输入刚刚设置过的用户名和密码，如果密码正确，你就会暂时获得一会的Root用户的权限
@@ -82,7 +82,7 @@ sudo apt update && sudo apt upgrade
 在命令执行结束时，系统会让你二次确认
 
 此时系统会输出：
-```Console
+```console
 hades@Hades-Server:~$ sudo apt update && sudo apt upgrade
 [sudo] password for hades:
 Hit:1 https://mirrors.aliyun.com/docker-ce/linux/ubuntu noble InRelease
@@ -128,15 +128,15 @@ hades@Hades-Server:~$
 #### b. 设置Git
 由于本次项目使用私有化GitHub仓库，在执行
 
-~~~Shell
+```bash
 git clone url
-~~~
+```
 
 时会需要输入GitHub的账户信息
 我们需要在自己的GitHub账户页面上上传本机的SSH Key
 首先，生成SSH Key
 
-```Shell
+```bash
 cd
 ssh-keygen -t ed25519 -C "your_email@example.com"
 git config --global user.name "your_name"
@@ -149,7 +149,7 @@ git config --global user.email "your_email@example.com"
 在之后的提示里一路Enter就行了，使用默认保存位置就好
 
 终端输出如下（root用户）：
-```Console
+```console
 root@Hades-Server:~# ssh-keygen -t ed25519 -C "your_email@example.com"
 Generating public/private ed25519 key pair.
 Enter file in which to save the key (/root/.ssh/id_ed25519):
@@ -181,20 +181,20 @@ root@Hades-Server:~#
 执行如下指令：
 
 首先使我们刚刚生成的SSH Key生效
-```Shell
+```bash
 ssh-add ~/.ssh/id_ed25519
 ```
 
 其次输出公钥
 
-```Shell
+```bash
 cat ~/.ssh/id_ed25519.pub
 ```
 终端会输出你刚刚生成的SSH Key，我们需要复制输出的所有内容
 
 也就是两个Prompt之间的东西
 
-```Console
+```console
 root@Hades-Server:~# cat /root/.ssh/id_ed25519
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDXrlMZPqhacrM/+LxQyZG2yxT0I/cFdXYsiPM+VmPvQ zstbmw@163.com
 root@Hades-Server:~#
@@ -208,14 +208,14 @@ root@Hades-Server:~#
 
 **测试一下设置是否成功**
 执行如下命令
-```Shell
+```bash
 git clone git@github.com:MRNOBODY-ZST/qhzj-sql.git
 ```
 在`Are you sure you want to continue connecting (yes/no/[fingerprint])? `时
 输入yes
 
 终端输出如下
-```Console
+```console
 root@Hades-Server:~# git clone git@github.com:MRNOBODY-ZST/qhzj-sql.git
 Cloning into 'qhzj-sql'...
 The authenticity of host 'github.com (20.205.243.166)' can't be established.
@@ -237,7 +237,7 @@ root@Hades-Server:~#
 
 #### c. 安装MySQL并导入数据库
 继续运行以下代码
-```Bash
+```bash
 sudo apt install -y mysql-server
 ```
 系统会自动设置开机自启并配置MySQL的root用户
@@ -247,13 +247,13 @@ sudo apt install -y mysql-server
 现在，我们需要导入开发环境的SQL数据库
 
 首先，切换到root用户，Ubuntu中apt安装的MySQL默认root用户在使用localhost登陆时无需密码
-```Shell
+```bash
 sudo su
 ```
 输入密码后则可切换到root用户
 
 再次输入以下指令
-```Shell
+```bash
 git clone https://github.com/MRNOBODY-ZST/qhzj-sql
 cd
 cd qhzj-sql
