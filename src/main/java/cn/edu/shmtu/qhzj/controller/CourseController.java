@@ -19,7 +19,13 @@ public class CourseController {
 
     @GetMapping
     public Response<Course> getCourse(String course_id) {
-        return Response.success(ResponseCode.SUCCESS, "success", courseService.findById(course_id));
+        Map<String, Object> claims = ThreadUtils.get();
+        String user_role = (String) claims.get("role");
+        if (user_role.equals("teacher")) {
+            return Response.success(ResponseCode.SUCCESS, "success", courseService.findById(course_id));
+        } else {
+            return Response.error(ResponseCode.ERROR, "Permission Denied");
+        }
     }
 
     @PostMapping
@@ -43,6 +49,20 @@ public class CourseController {
             return Response.success(ResponseCode.SUCCESS, "success", course);
         } else {
             return Response.error(ResponseCode.ERROR, "Permission Denied");
+        }
+    }
+
+    @RestController
+    @RequestMapping("/knowledgePoint")
+    public static class KnowledgePoint {
+        @GetMapping
+        public Response<String> getKnowledgePoint(String course_id) {
+            return Response.success(ResponseCode.SUCCESS, "success", "knowledge point");
+        }
+
+        @PostMapping
+        public Response<String> postKnowledgePoint(String course_id) {
+            return Response.success(ResponseCode.SUCCESS, "success", "knowledge point");
         }
     }
 }

@@ -1,4 +1,4 @@
-package cn.edu.shmtu.qhzj.pojo;
+package cn.edu.shmtu.qhzj.config;
 
 import lombok.Getter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
