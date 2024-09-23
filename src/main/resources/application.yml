@@ -24,8 +24,8 @@ minio:
   endpoint: localhost
   port: 9000
   bucketName: qhzj
-  accessKey: EBthoTFE2q0VRIkRzgH1
-  secretKey: cqillU8lAkqIiq8PO94EB1hE6fr4WERPTlFt8unJ
+  accessKey: vz5WbspX8fuz911dh41y
+  secretKey: V9PiqhAYbfCU6jyHCoFJut7b7XSbm5h1ssh1caBL
 #logging:
 #  level:
 #    root: warn
