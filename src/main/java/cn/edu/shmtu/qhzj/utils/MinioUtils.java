@@ -1,6 +1,6 @@
 package cn.edu.shmtu.qhzj.utils;
 
-import cn.edu.shmtu.qhzj.pojo.MinioConfig;
+import cn.edu.shmtu.qhzj.config.MinioConfig;
 import io.minio.GetPresignedObjectUrlArgs;
 import io.minio.MinioClient;
 import io.minio.http.Method;
