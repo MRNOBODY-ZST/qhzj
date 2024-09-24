@@ -157,8 +157,6 @@ git clone url
 ```bash
 cd
 ssh-keygen -t ed25519 -C "your_email@example.com"
-git config --global user.name "your_name"
-git config --global user.email "your_email@example.com"
 ```
 
 在"your_email@example.com"中输入自己注册GitHub时使用的电子邮箱
@@ -220,6 +218,15 @@ root@Hades-Server:~# cat /root/.ssh/id_ed25519
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDXrlMZPqhacrM/+LxQyZG2yxT0I/cFdXYsiPM+VmPvQ zstbmw@163.com
 root@Hades-Server:~#
 ```
+
+配置Git Email和Username
+
+```bash
+git config --global user.name "your_name"
+git config --global user.email "your_email@example.com"
+```
+
+username和email请分别填写GitHub的昵称和注册时的邮箱
 
 打开[GitHub SSH Key管理页面](https://github.com/settings/keys)
 
@@ -391,15 +398,19 @@ db.createUser
   }
 )
 ```
+
 密码规则同上
 
 往`qhzj_mongo`数据库中添加一条记录，使数据库生效
+
 ```mongo
 db.qhzj_mongo.insert({"test":"test"})
 ```
+
 至此，所有数据库相关配置搭建完成
 
 #### f. 安装Java
+
 Java是SpringBoot的运行环境，Java使用跨平台的JVM虚拟机，使同一程序可以在不同的操作系统上运行而不用修改代码
 
 Java的发行版有很多钟，我们这里使用Oracle Java 22
@@ -407,11 +418,14 @@ Java的发行版有很多钟，我们这里使用Oracle Java 22
 开发Java程序需要Java Development Kit (JDK)，而运行Java程序则只需要Java Runtime Environment (JRE)
 
 下面，我们来安装JDK21 LTS
+
 ```bash
 wget https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.deb
 sudo apt install -y ./jdk-21_linux-x64_bin.deb
 ```
+
 软件包会自动将Java的环境变量配置到系统中，并设置触发器
+
 ```console
 fries@Hades:~$ wget https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.deb
 --2024-09-23 16:34:55--  https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.deb
@@ -474,11 +488,15 @@ update-alternatives: using /usr/lib/jvm/jdk-21.0.4-oracle-x64 to provide /usr/ja
 update-alternatives: using /usr/lib/jvm/jdk-21.0.4-oracle-x64/lib/jexec to provide /usr/bin/jexec (jexec) in auto mode
 N: Download is performed unsandboxed as root as file '/home/fries/jdk-21_linux-x64_bin.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)
 ```
+
 安装完成后，我们需要检查Java是否安装成功
+
 ```bash
 java -version
 ```
+
 若输出如下内容，则Java安装成功
+
 ```console
 fries@Hades:~$ java -version
 java version "21.0.4" 2024-07-16 LTS
@@ -486,9 +504,11 @@ Java(TM) SE Runtime Environment (build 21.0.4+8-LTS-274)
 Java HotSpot(TM) 64-Bit Server VM (build 21.0.4+8-LTS-274, mixed mode, sharing)
 fries@Hades:~$
 ```
+
 至此，Java安装完成
 
 #### g. 安装Gradle
+
 Gradle是一个基于Apache Ant和Apache Maven概念的项目自动化构建工具，它使用一种基于Groovy的特定领域语言来声明项目设置，而不是传统的XML
 
 Gradle的好处有很多，比如说它的构建脚本是基于Groovy的，这意味着你可以使用Groovy的所有特性，比如说闭包、动态类型、运算符重载等等
