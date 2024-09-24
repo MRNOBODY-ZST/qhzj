@@ -160,7 +160,6 @@ ssh-keygen -t ed25519 -C "your_email@example.com"
 ```
 
 在"your_email@example.com"中输入自己注册GitHub时使用的电子邮箱
-在your_name中输入GitHub昵称/真实姓名
 
 在之后的提示里一路Enter就行了，使用默认保存位置就好
 
