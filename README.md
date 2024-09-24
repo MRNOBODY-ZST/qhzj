@@ -199,6 +199,7 @@ root@Hades-Server:~#
 首先使我们刚刚生成的SSH Key生效
 
 ```bash
+ssh-agent bash
 ssh-add ~/.ssh/id_ed25519
 ```
 
