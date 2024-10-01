@@ -348,10 +348,39 @@ sudo vim /etc/redis/redis.conf
 
 继续运行以下代码
 
+导入公钥
+从终端安装 gnupg 和 curl（如果尚未安装）：
+
 ```bash
-wget https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/8.0/multiverse/binary-amd64/mongodb-org-server_8.0.0_amd64.deb
-sudo apt install -y ./mongodb-org-server_8.0.0_amd64.deb
+sudo apt-get install gnupg curl
 ```
+导入 MongoDB 公共 GPG 密钥，为了之后能直接在apt里安装MongoDB
+
+```bash
+curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | \
+   sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg \
+   --dearmor
+```
+
+创建列表文件
+
+```bash
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
+```
+
+更新一下apt源，导入MongoDB包所在的地址
+
+```bash
+sudo apt-get update
+```
+
+安装 MongoDB Community Server
+
+```bash
+sudo apt-get install -y mongodb-org
+```
+
+在安装过程中会创建数据目录 /var/lib/mongodb 和日志目录 /var/log/mongodb。
 
 系统会自动配置MongoDB的触发器并运行
 
@@ -366,7 +395,19 @@ sudo su
 然后进入MongoDB终端
 
 ```bash
-mongo
+mongosh
+```
+
+若访问失败，则可能是mongodb用户没有对/var/lib/mongodb目录的访问权限
+
+则需运行：
+
+```bash
+sudo mongod --repair --config /etc/mongod.conf
+sudo chown -R mongodb:mongodb /var/lib/mongodb
+sudo chown mongodb:mongodb /tmp/mongodb-27017.sock
+sudo systemctl restart mongod
+mongosh
 ```
 
 在MongoDB终端中，我们首先创建一个数据库
@@ -378,25 +419,7 @@ use qhzj_mongo
 然后创建一个用户
 
 ```mongo
-db.createUser
-(
-  {
-    user
-    :
-    "qhzj_mongo",
-    pwd
-    :
-    "password",
-    roles
-    :
-    [
-      {
-        role : "readWrite",
-        db : "qhzj_mongo"
-      }
-    ]
-  }
-)
+db.createUser({user:"qhzj_mongo",pwd:"password",roles:[{role : "readWrite",db : "qhzj_mongo"}]});
 ```
 
 密码规则同上
@@ -404,7 +427,26 @@ db.createUser
 往`qhzj_mongo`数据库中添加一条记录，使数据库生效
 
 ```mongo
-db.qhzj_mongo.insert({"test":"test"})
+db.qhzj_mongo.insertOne({"test":"test"})
+```
+
+修改MongoDB配置，使密码设置生效
+
+```bash
+sudo vim /etc/mongod.conf
+```
+
+找到security，取消注释，修改为如下所示
+
+```conf
+security:
+  authorization: enabled
+```
+
+保存并退出后，重启数据库
+
+```bash
+sudo systemctl restart mongod
 ```
 
 至此，所有数据库相关配置搭建完成
