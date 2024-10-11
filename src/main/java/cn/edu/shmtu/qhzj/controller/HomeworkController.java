@@ -1,7 +1,7 @@
 package cn.edu.shmtu.qhzj.controller;
 
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
-import cn.edu.shmtu.qhzj.pojo.Homework;
+import cn.edu.shmtu.qhzj.pojo.homework.Homework;
 import cn.edu.shmtu.qhzj.pojo.Response;
 import cn.edu.shmtu.qhzj.service.HomeworkService;
 import cn.edu.shmtu.qhzj.utils.ThreadUtils;
@@ -17,12 +17,16 @@ import java.util.Map;
 @RequestMapping("/api/homework")
 public class HomeworkController {
 
+    private final HomeworkService homeworkService;
+
     @Autowired
-    private HomeworkService homeworkService;
+    private HomeworkController(HomeworkService homeworkService) {
+        this.homeworkService = homeworkService;
+    }
 
     @GetMapping
     public Response<Homework> getHomework(String homeworkId) {
-        return Response.success(ResponseCode.SUCCESS, "success", homeworkService.findById(homeworkId));
+        return Response.success(ResponseCode.SUCCESS, "success", homeworkService.getById(homeworkId));
     }
 
     @PostMapping
@@ -30,7 +34,7 @@ public class HomeworkController {
         Map<String,Object> claims = ThreadUtils.get();
         claims.get("role");
         if (claims.get("role").equals("teacher")) {
-            homeworkService.insertHomework(homework);
+            homeworkService.save(homework);
             return Response.success(ResponseCode.SUCCESS, "success", null);
         } else {
             return Response.error(ResponseCode.ERROR, "Permission Denied");

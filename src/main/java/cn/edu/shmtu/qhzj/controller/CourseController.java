@@ -1,7 +1,7 @@
 package cn.edu.shmtu.qhzj.controller;
 
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
-import cn.edu.shmtu.qhzj.pojo.Course;
+import cn.edu.shmtu.qhzj.pojo.course.Course;
 import cn.edu.shmtu.qhzj.pojo.Response;
 import cn.edu.shmtu.qhzj.service.CourseService;
 import cn.edu.shmtu.qhzj.utils.ThreadUtils;
@@ -14,15 +14,19 @@ import java.util.Map;
 @RequestMapping("/api/course")
 public class CourseController {
 
+    private final CourseService courseService;
+
     @Autowired
-    private CourseService courseService;
+    private CourseController(CourseService courseService) {
+        this.courseService = courseService;
+    }
 
     @GetMapping
     public Response<Course> getCourse(String course_id) {
         Map<String, Object> claims = ThreadUtils.get();
         String user_role = (String) claims.get("role");
         if (user_role.equals("teacher")) {
-            return Response.success(ResponseCode.SUCCESS, "success", courseService.findById(course_id));
+            return Response.success(ResponseCode.SUCCESS, "success", courseService.getById(course_id));
         } else {
             return Response.error(ResponseCode.ERROR, "Permission Denied");
         }
@@ -33,7 +37,7 @@ public class CourseController {
         Map<String, Object> claims = ThreadUtils.get();
         String user_role = (String) claims.get("role");
         if (user_role.equals("teacher")) {
-            courseService.insertCourse(course);
+            courseService.save(course);
             return Response.success(ResponseCode.SUCCESS, "success", course);
         } else {
             return Response.error(ResponseCode.ERROR, "Permission Denied");
@@ -45,7 +49,7 @@ public class CourseController {
         Map<String, Object> claims = ThreadUtils.get();
         String user_role = (String) claims.get("role");
         if (user_role.equals("teacher")) {
-            courseService.updateCourse(course);
+            courseService.updateById(course);
             return Response.success(ResponseCode.SUCCESS, "success", course);
         } else {
             return Response.error(ResponseCode.ERROR, "Permission Denied");

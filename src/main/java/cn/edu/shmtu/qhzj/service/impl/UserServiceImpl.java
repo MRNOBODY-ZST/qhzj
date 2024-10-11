@@ -5,6 +5,7 @@ import cn.edu.shmtu.qhzj.mapper.UserMapper;
 import cn.edu.shmtu.qhzj.pojo.User;
 import cn.edu.shmtu.qhzj.service.UserService;
 import cn.edu.shmtu.qhzj.utils.CryptoUtils;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,14 +14,13 @@ import org.springframework.stereotype.Service;
 import java.util.UUID;
 
 @Service
-public class UserServiceImpl implements UserService {
+public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
+
+    private final UserMapper userMapper;
 
     @Autowired
-    private UserMapper userMapper;
-
-    @Override
-    public User findById(String id) {
-        return userMapper.selectById(id);
+    public UserServiceImpl(UserMapper userMapper) {
+        this.userMapper = userMapper;
     }
 
     @Override
@@ -29,8 +29,4 @@ public class UserServiceImpl implements UserService {
         userMapper.insert(user);
     }
 
-    @Override
-    public void updateById(User user) {
-        userMapper.updateById(user);
-    }
 }

@@ -20,12 +20,16 @@ import java.util.Map;
 @RequestMapping("/api/user")
 public class UserController {
 
+    private final UserService userService;
+
     @Autowired
-    private UserService userService;
+    private UserController(UserService userService) {
+        this.userService = userService;
+    }
 
     @PostMapping
     public Response<Void> register(String id, String username, @Pattern(regexp = RegexPattern.PASSWORD) String password, @Email String email, String role) {
-        User user = userService.findById(id);
+        User user = userService.getById(id);
         if (user == null) {
             userService.register(id, username, password, email, role);
             return Response.success(ResponseCode.SUCCESS, "success", null);
@@ -36,7 +40,7 @@ public class UserController {
 
     @PostMapping(value = "/login")
     public Response<String> login(String id, String password) {
-        User user = userService.findById(id);
+        User user = userService.getById(id);
         if (user == null || !user.getPassword().equals(CryptoUtils.md5Encryption(password))) {
             return Response.error(ResponseCode.INVALID_CREDENTIALS, "Incorrect username or password");
         } else {
@@ -54,7 +58,7 @@ public class UserController {
         if (id == null) {
             return Response.error(ResponseCode.INVALID_CREDENTIALS, "Invalid token");
         } else {
-            return Response.success(ResponseCode.SUCCESS, "success", userService.findById(id));
+            return Response.success(ResponseCode.SUCCESS, "success", userService.getById(id));
         }
     }
 
@@ -64,7 +68,7 @@ public class UserController {
         String id = (String) claims.get("id");
         if (id == null) {
             return Response.error(ResponseCode.INVALID_CREDENTIALS, "Invalid token");
-        } else if (userService.findById(id) == null) {
+        } else if (userService.getById(id) == null) {
             return Response.error(ResponseCode.ERROR, "Invalid user");
         } else if (id.equals(user.getId())) {
             userService.updateById(user);

@@ -1,8 +1,8 @@
 package cn.edu.shmtu.qhzj.service;
 
-import cn.edu.shmtu.qhzj.pojo.Homework;
+import cn.edu.shmtu.qhzj.pojo.homework.Homework;
+import com.baomidou.mybatisplus.extension.service.IService;
 
-public interface HomeworkService {
-    public Homework findById(String homeworkId);
-    public void insertHomework(Homework homework);
+public interface HomeworkService extends IService<Homework> {
+
 }

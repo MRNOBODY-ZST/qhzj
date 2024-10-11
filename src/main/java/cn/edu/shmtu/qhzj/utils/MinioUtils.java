@@ -1,33 +1,42 @@
 package cn.edu.shmtu.qhzj.utils;
 
-import cn.edu.shmtu.qhzj.config.MinioConfig;
-import io.minio.GetPresignedObjectUrlArgs;
+import io.minio.GetObjectArgs;
 import io.minio.MinioClient;
-import io.minio.http.Method;
+import io.minio.PutObjectArgs;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.web.multipart.MultipartFile;
 
-import java.util.concurrent.TimeUnit;
+import java.io.InputStream;
 
-
+@Component
 public class MinioUtils {
 
-    public MinioClient minioClient = MinioClient
-            .builder()
-            .endpoint(MinioConfig.getEndpoint(), MinioConfig.getPort(), false)
-            .credentials(MinioConfig.getAccessKey(), MinioConfig.getSecretKey())
-            .build();
+    public MinioClient minioClient;
 
-    public String getFile(String bucketName, String objectName) {
-        try {
-            return minioClient.getPresignedObjectUrl(GetPresignedObjectUrlArgs
-                    .builder()
-                    .method(Method.GET)
-                    .bucket(bucketName)
-                    .object(objectName)
-                    .expiry(2, TimeUnit.HOURS)
-                    .build());
-        } catch (Exception e) {
-            return null;
-        }
+    @Autowired
+    private MinioUtils(MinioClient minioClient) {
+        this.minioClient = minioClient;
+    }
+
+    public void uploadFile(String bucketName, String objectName, MultipartFile file) throws Exception {
+        minioClient.putObject(
+                PutObjectArgs.builder()
+                        .bucket(bucketName)
+                        .object(objectName)
+                        .stream(file.getInputStream(), file.getSize(), -1)
+                        .contentType(file.getContentType())
+                        .build()
+        );
+    }
+
+    public InputStream downloadFile(String bucketName, String objectName) throws Exception {
+        return minioClient.getObject(
+                GetObjectArgs.builder()
+                        .bucket(bucketName)
+                        .object(objectName)
+                        .build()
+        );
     }
 
 }
