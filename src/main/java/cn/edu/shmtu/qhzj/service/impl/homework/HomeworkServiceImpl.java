@@ -1,10 +1,9 @@
-package cn.edu.shmtu.qhzj.service.impl;
+package cn.edu.shmtu.qhzj.service.impl.homework;
 
-import cn.edu.shmtu.qhzj.mapper.HomeworkMapper;
+import cn.edu.shmtu.qhzj.mapper.homework.HomeworkMapper;
 import cn.edu.shmtu.qhzj.pojo.homework.Homework;
-import cn.edu.shmtu.qhzj.service.HomeworkService;
+import cn.edu.shmtu.qhzj.service.homework.HomeworkService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service

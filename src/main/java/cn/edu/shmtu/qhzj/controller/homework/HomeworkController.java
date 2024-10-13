@@ -1,9 +1,9 @@
-package cn.edu.shmtu.qhzj.controller;
+package cn.edu.shmtu.qhzj.controller.homework;
 
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
 import cn.edu.shmtu.qhzj.pojo.homework.Homework;
 import cn.edu.shmtu.qhzj.pojo.Response;
-import cn.edu.shmtu.qhzj.service.HomeworkService;
+import cn.edu.shmtu.qhzj.service.homework.HomeworkService;
 import cn.edu.shmtu.qhzj.utils.ThreadUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;

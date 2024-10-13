@@ -1,4 +1,4 @@
-package cn.edu.shmtu.qhzj.pojo.knowledgepoint;
+package cn.edu.shmtu.qhzj.pojo.course.knowledgegraph;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
@@ -8,10 +8,9 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@TableName("knowledge_point_user_progress")
-public class UserProgress {
+@TableName("knowledge_point_learning_center")
+public class LearningCenter {
     public Integer id;
-    public Integer userId;
-    public Integer knowledgePointId;
-    public String progress;
+    public String knowledgePointNodeId;
+    public String content;
 }

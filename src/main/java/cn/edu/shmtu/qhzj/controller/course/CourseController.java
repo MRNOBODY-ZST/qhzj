@@ -1,9 +1,9 @@
-package cn.edu.shmtu.qhzj.controller;
+package cn.edu.shmtu.qhzj.controller.course;
 
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
 import cn.edu.shmtu.qhzj.pojo.course.Course;
 import cn.edu.shmtu.qhzj.pojo.Response;
-import cn.edu.shmtu.qhzj.service.CourseService;
+import cn.edu.shmtu.qhzj.service.course.CourseService;
 import cn.edu.shmtu.qhzj.utils.ThreadUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -53,20 +53,6 @@ public class CourseController {
             return Response.success(ResponseCode.SUCCESS, "success", course);
         } else {
             return Response.error(ResponseCode.ERROR, "Permission Denied");
-        }
-    }
-
-    @RestController
-    @RequestMapping("/knowledgePoint")
-    public static class KnowledgePoint {
-        @GetMapping
-        public Response<String> getKnowledgePoint(String course_id) {
-            return Response.success(ResponseCode.SUCCESS, "success", "knowledge point");
-        }
-
-        @PostMapping
-        public Response<String> postKnowledgePoint(String course_id) {
-            return Response.success(ResponseCode.SUCCESS, "success", "knowledge point");
         }
     }
 }
