@@ -26,6 +26,7 @@ minio:
   bucketName: qhzj
   accessKey: vz5WbspX8fuz911dh41y
   secretKey: V9PiqhAYbfCU6jyHCoFJut7b7XSbm5h1ssh1caBL
-#logging:
-#  level:
-#    root: warn
+
+logging:
+  level:
+    root: debug
