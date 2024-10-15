@@ -5,6 +5,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;
 
-public interface GraphService extends IService<Graph> {
+public interface GraphService{
     public Graph getGraph(Integer courseId);
 }

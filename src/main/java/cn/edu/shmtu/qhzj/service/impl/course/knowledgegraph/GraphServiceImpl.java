@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
-public class GraphServiceImpl extends ServiceImpl<GraphMapper, Graph> implements GraphService {
+public class GraphServiceImpl implements GraphService {
 
     private final NodeService nodeService;
     private final EdgeService edgeService;

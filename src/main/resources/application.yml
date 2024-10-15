@@ -1,13 +1,13 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/qhzj
+    url: jdbc:mysql://localhost:3306/qhzj_mysql
     username: qhzj_mysql
     password: 20040919Zst-+
   data:
     mongodb:
       host: localhost
-      username: qhzj
+      username: qhzj_mongo
       password: 20040919Zst-+
       database: qhzj_mongo
       port: 27017
@@ -27,6 +27,6 @@ minio:
   accessKey: vz5WbspX8fuz911dh41y
   secretKey: V9PiqhAYbfCU6jyHCoFJut7b7XSbm5h1ssh1caBL
 
-logging:
-  level:
-    root: debug
+#logging:
+#  level:
+#    root: debug
