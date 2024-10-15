@@ -1,6 +1,8 @@
 package cn.edu.shmtu.qhzj.controller.homework;
 
+import cn.edu.shmtu.qhzj.annotation.Permission;
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
+import cn.edu.shmtu.qhzj.enumerate.Role;
 import cn.edu.shmtu.qhzj.pojo.homework.Homework;
 import cn.edu.shmtu.qhzj.pojo.Response;
 import cn.edu.shmtu.qhzj.service.homework.HomeworkService;
@@ -30,14 +32,9 @@ public class HomeworkController {
     }
 
     @PostMapping
+    @Permission(minimum = Role.teacher)
     public Response<Homework> postHomework(Homework homework) {
-        Map<String,Object> claims = ThreadUtils.get();
-        claims.get("role");
-        if (claims.get("role").equals("teacher")) {
             homeworkService.save(homework);
             return Response.success(ResponseCode.SUCCESS, "success", null);
-        } else {
-            return Response.error(ResponseCode.ERROR, "Permission Denied");
-        }
     }
 }
