@@ -69,6 +69,28 @@ public class DiscussionController {
     }
 
 
+    @PostMapping(value = "/createDiscussionReply/{discussionReplyId}")
+    public Response<Void> createDiscussionReply( @PathVariable String discussionReplyId , @RequestBody DiscussionReply discussionReply){
+        // logger.info("Received POST request to /api/discussion");
+
+        Map<String,Object> claims = ThreadUtils.get();
+        String id = (String) claims.get("id");
+
+
+       if (discussionReply.getContent() != null ) {
+
+            discussionService.createDiscussionReply(id ,discussionReplyId,discussionReply.getContent());
+            
+            return Response.success(ResponseCode.SUCCESS, "success", null);
+        } else{
+            return Response.error(ResponseCode.ERROR, "Content or Title is null");
+        }
+
+
+    }
+
+
+
 
     @PostMapping
     public Response<List<DiscussionTopic>> getDiscussionTopics() {

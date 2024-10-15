@@ -17,6 +17,7 @@ public interface DiscussionService extends IService<DiscussionTopic> {
     List<DiscussionTopic> getAllDiscussionTopics();
     List<DiscussionTopic> getOneDiscussionTopics(long discussionTopicId ,String user_id, String title, String content, boolean is_open );
     void createDiscussionTopic(String user_id, String title, String content, boolean is_open);
+    void createDiscussionReply(String user_id, String topic_id, String content);
     // void createReply(DiscussionReply reply);
     // List<DiscussionReply> getRepliesByTopicId(String topicId);
 
