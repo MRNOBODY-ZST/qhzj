@@ -1,18 +1,18 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://192.168.1.194:3306/qhzj_mysql
+    url: jdbc:mysql://10.147.17.36:3306/qhzj_mysql
     username: qhzj_mysql
     password: password
   data:
     mongodb:
-      host: 192.168.1.194
+      host: 10.147.17.36
       username: qhzj-mongo
       password: password
       database: qhzj-mongodb
       port: 27017
     redis:
-      host: 192.168.1.194
+      host: 10.147.17.36
       port: 6379
       username: default
       password: Zcj@050822
@@ -21,7 +21,7 @@ spring:
     name: qhzj
 
 minio:
-  endpoint: http://192.168.1.194:9000
+  endpoint: http://10.147.17.36:9000
   bucketName: qhzj
   accessKey: EBthoTFE2q0VRIkRzgH1
   secretKey: cqillU8lAkqIiq8PO94EB1hE6fr4WERPTlFt8unJ
