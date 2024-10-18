@@ -1,15 +1,11 @@
-package cn.edu.shmtu.qhzj.controller;
+package cn.edu.shmtu.qhzj.controller.discussion;
 
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
 import cn.edu.shmtu.qhzj.pojo.Response;
-import cn.edu.shmtu.qhzj.pojo.discussion.DiscussionReply;
-import cn.edu.shmtu.qhzj.pojo.discussion.DiscussionTopic;
-import cn.edu.shmtu.qhzj.pojo.discussion.User;
-import cn.edu.shmtu.qhzj.service.DiscussionService;
+import cn.edu.shmtu.qhzj.pojo.discussion.Reply;
+import cn.edu.shmtu.qhzj.pojo.discussion.Topic;
+import cn.edu.shmtu.qhzj.service.discussion.DiscussionService;
 import cn.edu.shmtu.qhzj.utils.ThreadUtils;
-import jakarta.validation.Valid;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -18,11 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.List;
-
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/discussion")
@@ -49,8 +42,8 @@ public class DiscussionController {
 
 
 
-    @PostMapping(value = "/createDiscussionTopic")
-    public Response<Void> createDiscussionTopic(@RequestBody DiscussionTopic discussionTopic){
+    @PostMapping(value = "/createTopic")
+    public Response<Void> createTopic(@RequestBody Topic discussionTopic){
         // logger.info("Received POST request to /api/discussion");
 
         Map<String,Object> claims = ThreadUtils.get();
@@ -58,7 +51,7 @@ public class DiscussionController {
 
        if (discussionTopic.getContent() != null && discussionTopic.getTitle() != null) {
 
-            discussionService.createDiscussionTopic(id,discussionTopic.getTitle(),discussionTopic.getContent(),true);
+            discussionService.createTopic(id,discussionTopic.getTitle(),discussionTopic.getContent(),true);
             
             return Response.success(ResponseCode.SUCCESS, "success", null);
         } else{
@@ -69,17 +62,17 @@ public class DiscussionController {
     }
 
 
-    @PostMapping(value = "/createDiscussionReply/{discussionReplyId}")
-    public Response<Void> createDiscussionReply( @PathVariable String discussionReplyId , @RequestBody DiscussionReply discussionReply){
+    @PostMapping(value = "/createReply/{replyId}")
+    public Response<Void> createReply( @PathVariable String replyId , @RequestBody Reply reply){
         // logger.info("Received POST request to /api/discussion");
 
         Map<String,Object> claims = ThreadUtils.get();
         String id = (String) claims.get("id");
 
 
-       if (discussionReply.getContent() != null ) {
+       if (reply.getContent() != null ) {
 
-            discussionService.createDiscussionReply(id ,discussionReplyId,discussionReply.getContent());
+            discussionService.createReply(id ,replyId,reply.getContent());
             
             return Response.success(ResponseCode.SUCCESS, "success", null);
         } else{
@@ -93,30 +86,30 @@ public class DiscussionController {
 
 
     @PostMapping
-    public Response<List<DiscussionTopic>> getDiscussionTopics() {
+    public Response<List<Topic>> getTopics() {
 
-        List<DiscussionTopic> discussionTopics = (List<DiscussionTopic>) discussionService.getAllDiscussionTopics();
-        if (discussionTopics == null || discussionTopics.isEmpty()) {
+        List<Topic> Topics = (List<Topic>) discussionService.getAllTopics();
+        if (Topics == null || Topics.isEmpty()) {
             return Response.success(ResponseCode.ERROR, "No discussion topics found", null);
         } else {
-            return Response.success(ResponseCode.SUCCESS, "Success", discussionTopics);
+            return Response.success(ResponseCode.SUCCESS, "Success", Topics);
         }
 
     }
 
-    @PatchMapping(value = "/{discussionTopicId}")
-    public Response<List<DiscussionTopic>> patchDiscussionTopics( @PathVariable long discussionTopicId,@RequestBody DiscussionTopic updateDiscussionTopic) {
+    @PatchMapping(value = "/{topicId}")
+    public Response<List<Topic>> patchTopics( @PathVariable long topicId,@RequestBody Topic updateTopic) {
 
         Map<String,Object> claims = ThreadUtils.get();
         String id = (String) claims.get("id");
 
         
-        if (updateDiscussionTopic == null ) {
+        if (updateTopic == null ) {
             
             return Response.error(ResponseCode.ERROR, "No discussion topics found");
         } else {
-            List<DiscussionTopic> discussionTopics = (List<DiscussionTopic>) discussionService.getOneDiscussionTopics( discussionTopicId ,id,updateDiscussionTopic.getTitle() , updateDiscussionTopic.getContent(),true);
-            return Response.success(ResponseCode.SUCCESS, "Success", discussionTopics);
+            List<Topic> Topics = (List<Topic>) discussionService.patchOneTopics( topicId ,id,updateTopic.getTitle() , updateTopic.getContent(),true);
+            return Response.success(ResponseCode.SUCCESS, "Success", Topics);
         }
 
 
