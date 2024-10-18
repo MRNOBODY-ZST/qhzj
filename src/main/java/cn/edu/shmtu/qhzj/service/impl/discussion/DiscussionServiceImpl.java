@@ -1,14 +1,14 @@
-package cn.edu.shmtu.qhzj.service.impl;
+package cn.edu.shmtu.qhzj.service.impl.discussion;
 
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
-import cn.edu.shmtu.qhzj.mapper.DiscussionMapper;
-import cn.edu.shmtu.qhzj.mapper.DiscussionMapper.DiscussionTopicMapper;
-import cn.edu.shmtu.qhzj.mapper.DiscussionMapper.DiscussionReplyMapper;
 import cn.edu.shmtu.qhzj.mapper.UserMapper;
-import cn.edu.shmtu.qhzj.pojo.discussion.DiscussionReply;
-import cn.edu.shmtu.qhzj.pojo.discussion.DiscussionTopic;
-import cn.edu.shmtu.qhzj.pojo.discussion.User;
-import cn.edu.shmtu.qhzj.service.DiscussionService;
+import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper;
+import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper.DiscussionReplyMapper;
+import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper.DiscussionTopicMapper;
+import cn.edu.shmtu.qhzj.pojo.discussion.Reply;
+import cn.edu.shmtu.qhzj.pojo.discussion.Topic;
+import cn.edu.shmtu.qhzj.service.discussion.DiscussionService;
+
 import org.springframework.http.HttpStatus;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -26,7 +26,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
-public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.DiscussionTopicMapper, DiscussionTopic> implements DiscussionService {
+public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.DiscussionTopicMapper, Topic> implements DiscussionService {
 
     @Autowired
     private final DiscussionTopicMapper discussionTopicMapper;
@@ -41,36 +41,36 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
     }
 
     @Override
-    public void createDiscussionTopic(String user_id, String title, String content, boolean is_open) {
+    public void createTopic(String user_id, String title, String content, boolean is_open) {
 
         LocalDateTime formatDateTime = LocalDateTime.now();
-        DiscussionTopic discussionTopic = new DiscussionTopic( null, user_id , title, content, formatDateTime, formatDateTime, true);
+        Topic discussionTopic = new Topic( null, user_id , title, content, formatDateTime, formatDateTime, true);
         discussionTopicMapper.insert(discussionTopic);
     }
 
     @Override
-    public List<DiscussionTopic> getAllDiscussionTopics() {
+    public List<Topic> getAllTopics() {
         return discussionTopicMapper.selectList(null);
 
     }
 
     @Override
-    public List<DiscussionTopic> getOneDiscussionTopics(long discussionTopicId ,String user_id, String title, String content, boolean is_open) {
+    public List<Topic> patchOneTopics(long discussionTopicId ,String user_id, String title, String content, boolean is_open) {
 
        
         LocalDateTime updateDateTime = LocalDateTime.now();
-        DiscussionTopic discussionTopic = new DiscussionTopic( discussionTopicId, user_id , title, content, null, updateDateTime, true);
+        Topic discussionTopic = new Topic( discussionTopicId, user_id , title, content, null, updateDateTime, true);
         discussionTopicMapper.updateById(discussionTopic);
         return discussionTopicMapper.selectList(null);
 
     }
 
     @Override
-    public void  createDiscussionReply(String user_id, String topic_id, String content) {
-        DiscussionReply discussionReply = discussionReplyMapper.selectById(topic_id);
+    public void  createReply(String user_id, String topic_id, String content) {
+        Reply reply = discussionReplyMapper.selectById(topic_id);
 
         LocalDateTime formatDateTime = LocalDateTime.now();
-        DiscussionReply discussionReplyNew = new DiscussionReply( null, user_id , topic_id, content, formatDateTime, formatDateTime);
+        Reply discussionReplyNew = new Reply( null, user_id , topic_id, content, formatDateTime, formatDateTime);
         discussionReplyMapper.insert(discussionReplyNew);
         // return discussionReplyMapper.selectList(null);
 
