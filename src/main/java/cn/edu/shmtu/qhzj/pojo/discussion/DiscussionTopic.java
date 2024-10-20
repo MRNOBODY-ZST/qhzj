@@ -17,14 +17,10 @@ import java.time.LocalDateTime;
 public class DiscussionTopic {
     @TableId(type = IdType.AUTO)
     private Long id;
-
     private String user_id;
     private String title;
     private String content;
     private LocalDateTime create_time;
     private LocalDateTime update_time;
     private boolean is_open;
-
-
-
 }

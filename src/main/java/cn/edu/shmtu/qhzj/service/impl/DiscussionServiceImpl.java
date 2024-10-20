@@ -32,19 +32,17 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
     private final DiscussionTopicMapper discussionTopicMapper;
     private final DiscussionReplyMapper discussionReplyMapper;
 
-    
+
     @Autowired
-    public DiscussionServiceImpl(DiscussionTopicMapper discussionTopicMapper,
-                                 DiscussionReplyMapper discussionReplyMapper) {
+    public DiscussionServiceImpl(DiscussionTopicMapper discussionTopicMapper, DiscussionReplyMapper discussionReplyMapper) {
         this.discussionTopicMapper = discussionTopicMapper;
         this.discussionReplyMapper = discussionReplyMapper;
     }
 
     @Override
     public void createDiscussionTopic(String user_id, String title, String content, boolean is_open) {
-
         LocalDateTime formatDateTime = LocalDateTime.now();
-        DiscussionTopic discussionTopic = new DiscussionTopic( null, user_id , title, content, formatDateTime, formatDateTime, true);
+        DiscussionTopic discussionTopic = new DiscussionTopic(null, user_id, title, content, formatDateTime, formatDateTime, true);
         discussionTopicMapper.insert(discussionTopic);
     }
 
@@ -55,32 +53,25 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
     }
 
     @Override
-    public List<DiscussionTopic> getOneDiscussionTopics(long discussionTopicId ,String user_id, String title, String content, boolean is_open) {
-
-       
+    public List<DiscussionTopic> getOneDiscussionTopics(long discussionTopicId, String user_id, String title, String content, boolean is_open) {
         LocalDateTime updateDateTime = LocalDateTime.now();
-        DiscussionTopic discussionTopic = new DiscussionTopic( discussionTopicId, user_id , title, content, null, updateDateTime, true);
+        DiscussionTopic discussionTopic = new DiscussionTopic(discussionTopicId, user_id, title, content, null, updateDateTime, true);
         discussionTopicMapper.updateById(discussionTopic);
         return discussionTopicMapper.selectList(null);
 
     }
 
     @Override
-    public void  createDiscussionReply(String user_id, String topic_id, String content) {
+    public void createDiscussionReply(String user_id, String topic_id, String content) {
         DiscussionReply discussionReply = discussionReplyMapper.selectById(topic_id);
 
         LocalDateTime formatDateTime = LocalDateTime.now();
-        DiscussionReply discussionReplyNew = new DiscussionReply( null, user_id , topic_id, content, formatDateTime, formatDateTime);
+        DiscussionReply discussionReplyNew = new DiscussionReply(null, user_id, topic_id, content, formatDateTime, formatDateTime);
         discussionReplyMapper.insert(discussionReplyNew);
         // return discussionReplyMapper.selectList(null);
 
 
- 
-
     }
-
-
-    
 
 
 }

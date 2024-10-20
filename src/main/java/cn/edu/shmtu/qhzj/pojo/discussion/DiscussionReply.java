@@ -22,5 +22,4 @@ public class DiscussionReply{
     private String content;
     private LocalDateTime create_time;
     private LocalDateTime update_time;
-
 }

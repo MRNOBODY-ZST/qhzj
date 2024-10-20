@@ -2,6 +2,8 @@ package cn.edu.shmtu.qhzj.utils;
 
 import io.netty.util.concurrent.FastThreadLocal;
 
+import java.util.Map;
+
 public class ThreadUtils {
     private static final FastThreadLocal THREAD_LOCAL = new FastThreadLocal();
 
@@ -15,5 +17,10 @@ public class ThreadUtils {
 
     public static void remove() {
         THREAD_LOCAL.remove();
+    }
+
+    public static String getUserId() {
+        Map<String,Object> claims = get();
+        return (String) claims.get("id");
     }
 }

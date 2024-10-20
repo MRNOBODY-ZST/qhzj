@@ -11,7 +11,8 @@ import java.util.UUID;
 @Slf4j
 public class JWTUtils {
 
-    private static final String JWT_SECRET = UUID.randomUUID().toString();
+//    private static final String JWT_SECRET = UUID.randomUUID().toString();
+    private static final String JWT_SECRET = "123";
 
     public static String encode(Map<String, Object> claims) {
         log.info(JWT_SECRET);
