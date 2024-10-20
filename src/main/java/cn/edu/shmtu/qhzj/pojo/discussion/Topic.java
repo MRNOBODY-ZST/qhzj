@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 
 @TableName("discussion_topic")
-public class DiscussionTopic {
+public class Topic {
     @TableId(type = IdType.AUTO)
     private Long id;
     private String user_id;

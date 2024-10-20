@@ -267,6 +267,42 @@ root@Hades-Server:~#
 
 至此Git设置结束
 
+---
+
+### 数据库安装前言：
+本项目使用MySQL、MongoDB、Redis数据库，目前一共有三种部署/连接方式
+
+- 本地部署：在本地安装MySQL、MongoDB、Redis，并在
+  ```
+  src\main\resources\application.yml
+  ```
+  文件中配置好各个数据库的连接信息
+  - 此方法没有限制。
+
+- 基于zerotier的云连接：使用zerotier连接位于远程服务器上的MySQL、MongoDB、Redis。在windows上安装zerotier客户端并且加入
+  ```
+  fada62b015d46e80
+  ```
+  该网络，后更新application.yml文件，将多个数据库的url以及host对应部分改为
+  ```
+   10.147.17.36 
+  ```
+  - 此方法只需要你的电脑保持连接zerotier服务，或者说确保网络可用即可。
+
+- 基于路由端口转发的云链接：使用路由器的端口转发功能将本地的MySQL、MongoDB、Redis端口转发到远程终端上。
+  - mysql：在cmd/powershell上输入 
+    ~~~ps
+    mysql -h 10.106.59.11 -P3306 -uqhzj_mysql -ppassword
+    ~~~
+  - 此方法只适用于你的终端在ismu网络下或者使用学校提供的WepVpn进行连接，无法在寝室网络下连接。
+  - 此方法目前只开放了mysql，后续可能会开放mongo与redis以及minio。
+
+
+
+接下来将重点介绍本地部署的具体步骤
+
+---
+
 #### c. 安装MySQL并导入数据库
 
 继续运行以下代码

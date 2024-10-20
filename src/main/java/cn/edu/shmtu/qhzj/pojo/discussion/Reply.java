@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @TableName("discussion_reply")
-public class DiscussionReply{
+public class Reply{
     private Long id;
     private String user_id;
     private String topic_id;
