@@ -6,27 +6,29 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.Date;
 import java.util.Map;
-import java.util.UUID;
 
 @Slf4j
 public class JWTUtils {
-
-//    private static final String JWT_SECRET = UUID.randomUUID().toString();
-    private static final String JWT_SECRET = "123";
+    private static final String JWT_SECRET = "123";  // Consider using a more secure secret in production
+    private static final String TOKEN_PREFIX = "Bearer ";
 
     public static String encode(Map<String, Object> claims) {
-        log.info(JWT_SECRET);
-        return JWT.create()
-                .withClaim("claims", claims)
-                .withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
-                .sign(Algorithm.HMAC512(JWT_SECRET));
+        log.info("Using secret key: {}", JWT_SECRET);
+        return JWT.create().withClaim("claims", claims).withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24)).sign(Algorithm.HMAC512(JWT_SECRET));
     }
 
     public static Map<String, Object> decode(String token) {
-        return JWT.require(Algorithm.HMAC512(JWT_SECRET))
-                .build()
-                .verify(token)
-                .getClaim("claims")
-                .asMap();
+        // Remove "Bearer " prefix if present
+        String actualToken = token;
+        if (token != null && token.startsWith(TOKEN_PREFIX)) {
+            actualToken = token.substring(TOKEN_PREFIX.length());
+        }
+        try {
+            assert actualToken != null;
+            return JWT.require(Algorithm.HMAC512(JWT_SECRET)).build().verify(actualToken).getClaim("claims").asMap();
+        } catch (Exception e) {
+            log.error("Failed to decode JWT token: {}", e.getMessage());
+            throw e;
+        }
     }
 }

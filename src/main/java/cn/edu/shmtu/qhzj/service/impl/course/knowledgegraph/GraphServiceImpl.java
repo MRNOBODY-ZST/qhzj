@@ -22,7 +22,7 @@ public class GraphServiceImpl implements GraphService {
     }
 
     @Override
-    public Graph getGraph(Integer courseId) {
+    public Graph getGraph(String  courseId) {
         Graph graph = new Graph();
         graph.setNodes(nodeService.getNodesByCourseId(courseId));
         graph.setEdges(edgeService.getEdgesByCourseId(courseId));

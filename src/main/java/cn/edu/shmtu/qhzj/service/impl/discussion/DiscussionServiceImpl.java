@@ -1,7 +1,5 @@
 package cn.edu.shmtu.qhzj.service.impl.discussion;
 
-import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
-import cn.edu.shmtu.qhzj.mapper.UserMapper;
 import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper;
 import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper.DiscussionReplyMapper;
 import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper.DiscussionTopicMapper;
@@ -15,14 +13,8 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import org.springframework.beans.factory.annotation.Autowired;
-// import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 

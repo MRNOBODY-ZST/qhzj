@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @TableName("knowledge_point_learning_center")
 public class LearningCenter {
-    public Integer id;
-    public String knowledgePointNodeId;
-    public String content;
+    private String id;
+    private String knowledgePointNodeId;
+    private String content;
 }

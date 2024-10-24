@@ -15,5 +15,6 @@ public class Node {
     private String content;
     private String difficulty;
     private String importance;
-    private String groupId;
+    private Integer groupId;
+    private Integer type;
 }
