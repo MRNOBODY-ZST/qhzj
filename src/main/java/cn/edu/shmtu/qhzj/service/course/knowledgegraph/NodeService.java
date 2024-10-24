@@ -8,5 +8,5 @@ import java.util.List;
 
 @Service
 public interface NodeService extends IService<Node> {
-    public List<Node> getNodesByCourseId(Integer courseId);
+    public List<Node> getNodesByCourseId(String courseId);
 }

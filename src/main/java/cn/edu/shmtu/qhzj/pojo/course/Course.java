@@ -11,7 +11,6 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class Course {
     private String id;
-    private String uuid;
     private String code;
     private String name;
     private String description;

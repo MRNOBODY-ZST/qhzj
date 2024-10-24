@@ -20,6 +20,7 @@ public class Response<T> {
     }
 
     public static <T> Response<T> error(Integer code, String message) {
+
         return new Response<>(code, message, null, LocalDateTime.now());
     }
 }

@@ -10,7 +10,7 @@ import java.util.List;
 
 @Service
 public class EdgeServiceImpl extends ServiceImpl<EdgeMapper, Edge> implements EdgeService {
-    public List<Edge> getEdgesByCourseId(Integer courseId) {
+    public List<Edge> getEdgesByCourseId(String courseId) {
         return lambdaQuery().eq(Edge::getCourseId, courseId).list();
     }
 }

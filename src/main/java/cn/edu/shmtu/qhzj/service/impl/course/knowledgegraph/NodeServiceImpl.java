@@ -10,7 +10,7 @@ import java.util.List;
 
 @Service
 public class NodeServiceImpl extends ServiceImpl<NodeMapper, Node> implements NodeService {
-    public List<Node> getNodesByCourseId(Integer courseId) {
+    public List<Node> getNodesByCourseId(String courseId) {
         return lambdaQuery().eq(Node::getCourseId, courseId).list();
     }
 }

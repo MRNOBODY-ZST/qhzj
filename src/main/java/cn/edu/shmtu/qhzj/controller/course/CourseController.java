@@ -1,6 +1,8 @@
 package cn.edu.shmtu.qhzj.controller.course;
 
+import cn.edu.shmtu.qhzj.annotation.Permission;
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
+import cn.edu.shmtu.qhzj.enumerate.Role;
 import cn.edu.shmtu.qhzj.pojo.course.Course;
 import cn.edu.shmtu.qhzj.pojo.Response;
 import cn.edu.shmtu.qhzj.service.course.CourseService;
@@ -22,30 +24,19 @@ public class CourseController {
     }
 
     @GetMapping
-    public Response<Course> getCourse(String course_id) {
-        Map<String, Object> claims = ThreadUtils.get();
-        String user_role = (String) claims.get("role");
-        if (user_role.equals("teacher")) {
-            return Response.success(ResponseCode.SUCCESS, "success", courseService.getById(course_id));
-        } else {
-            return Response.error(ResponseCode.ERROR, "Permission Denied");
-        }
+    @Permission(minimum = Role.guest)
+    public Response<Course> getCourse(@RequestParam String id) {
+        return Response.success(ResponseCode.SUCCESS, "success", courseService.getById(id));
     }
 
     @PostMapping
-    public Response<Course> postCourse(Course course) {
-        Map<String, Object> claims = ThreadUtils.get();
-        String user_role = (String) claims.get("role");
-        if (user_role.equals("teacher")) {
-            courseService.save(course);
-            return Response.success(ResponseCode.SUCCESS, "success", course);
-        } else {
-            return Response.error(ResponseCode.ERROR, "Permission Denied");
-        }
+    public Response<Course> postCourse(@RequestBody Course course) {
+        courseService.save(course);
+        return Response.success(ResponseCode.SUCCESS, "success", course);
     }
 
     @PatchMapping
-    public Response<Course> patchCourse(Course course) {
+    public Response<Course> patchCourse(@RequestBody Course course) {
         Map<String, Object> claims = ThreadUtils.get();
         String user_role = (String) claims.get("role");
         if (user_role.equals("teacher")) {

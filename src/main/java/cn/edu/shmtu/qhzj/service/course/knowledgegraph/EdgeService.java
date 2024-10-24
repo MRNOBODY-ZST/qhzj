@@ -6,5 +6,5 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import java.util.List;
 
 public interface EdgeService extends IService<Edge> {
-    public List<Edge> getEdgesByCourseId(Integer courseId);
+    public List<Edge> getEdgesByCourseId(String courseId);
 }
