@@ -5,21 +5,17 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.time.LocalDateTime;
-
-
-
-
-
+import java.util.Date;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @TableName("discussion_reply")
-public class Reply{
+public class Reply {
     private Long id;
-    private String user_id;
-    private String topic_id;
+    private String userId;
+    private String topicId;
     private String content;
-    private LocalDateTime create_time;
-    private LocalDateTime update_time;
+    private Date createTime;
+    private Date updateTime;
 }
