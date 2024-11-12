@@ -62,8 +62,8 @@ public class DiscussionController {
     }
 
 
-    @PostMapping(value = "/createReply/{replyId}")
-    public Response<Void> createReply( @PathVariable String replyId , @RequestBody Reply reply){
+    @PostMapping(value = "/createReply/{topicId}")
+    public Response<Void> createReply( @PathVariable String topicId , @RequestBody Reply reply){
         // logger.info("Received POST request to /api/discussion");
 
         Map<String,Object> claims = ThreadUtils.get();
@@ -72,7 +72,7 @@ public class DiscussionController {
 
        if (reply.getContent() != null ) {
 
-            discussionService.createReply(id ,replyId,reply.getContent());
+            discussionService.createReply(id ,topicId,reply.getContent());
             
             return Response.success(ResponseCode.SUCCESS, "success", null);
         } else{
@@ -82,20 +82,59 @@ public class DiscussionController {
 
     }
 
+    // @PostMapping(value = "/{topicId}/getAllReply")
+    // public Response<Topic> getAllReply( @PathVariable long topicId , @PathVariable String replyId) {
+
+    //     Topic Topics =  discussionService.getOneTopic(topicId);
+    //     if (Topics == null ) {
+    //         return Response.error(ResponseCode.ERROR, "No discussion topics found");
+    //     } else {
+            
+    //         return Response.success(ResponseCode.SUCCESS, "Success", Topics);
+            
+    //     }
+
+    // }
+
 
 
 
     @PostMapping
     public Response<List<Topic>> getTopics() {
 
-        List<Topic> Topics = (List<Topic>) discussionService.getAllTopics();
+        List<Topic> Topics =  discussionService.getAllTopics();
         if (Topics == null || Topics.isEmpty()) {
-            return Response.success(ResponseCode.ERROR, "No discussion topics found", null);
+            return Response.error(ResponseCode.ERROR, "No discussion topics found");
         } else {
+            
             return Response.success(ResponseCode.SUCCESS, "Success", Topics);
+            
         }
 
     }
+
+
+    @PostMapping("/{topicId}")
+    public Response<Topic> getOneTopicAndReply(@PathVariable Long topicId) {
+        Topic topic = discussionService.getOneTopicWithReplies(topicId);
+        if (topic == null) {
+            return Response.error(ResponseCode.ERROR, "No discussion topic found");
+        } else {
+            return Response.success(ResponseCode.SUCCESS, "Success", topic);
+        }
+    }
+
+    @PostMapping("/topic/{topicId}")
+    public Response<Topic> getOneTopic(@PathVariable Long topicId) {
+        Topic topic = discussionService.getOneTopic(topicId);
+        if (topic == null) {
+            return Response.error(ResponseCode.ERROR, "No discussion topic found");
+        } else {
+            return Response.success(ResponseCode.SUCCESS, "Success", topic);
+        }
+    }
+
+
 
     @PatchMapping(value = "/{topicId}")
     public Response<List<Topic>> patchTopics( @PathVariable long topicId,@RequestBody Topic updateTopic) {
