@@ -43,15 +43,18 @@ public class FileController {
     }
 
     @PostMapping("/upload")
-    public Response<File> uploadFile(@RequestParam("file") MultipartFile multipartFile) throws Exception {
+    public Response<File> uploadFile(@RequestParam("file") MultipartFile multipartFile,@RequestParam("public") String isPublic) throws Exception {
         String objectName = multipartFile.getOriginalFilename();
         File file = minioUtils.uploadFile(objectName, multipartFile);
+        if (isPublic.equals("true")) {
+            file.setUserId("0");
+        }
         fileService.save(file);
         return Response.success(ResponseCode.SUCCESS, "success", file);
     }
 
     @GetMapping("/download")
-    public Response<String> downloadFile(String etag) {
+    public Response<String> downloadFile(@RequestParam String etag) {
         try {
             String userId = ThreadUtils.getUserId();
             File userFile = fileService.getByEtagAndUserId(etag, userId);

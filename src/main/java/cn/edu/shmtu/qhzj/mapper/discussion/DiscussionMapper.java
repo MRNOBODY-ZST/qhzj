@@ -13,7 +13,5 @@ public interface DiscussionMapper {
     public interface DiscussionTopicMapper extends BaseMapper<Topic> {
 
     }
-
-
 }
 

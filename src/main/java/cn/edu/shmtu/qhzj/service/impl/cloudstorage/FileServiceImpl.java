@@ -15,7 +15,10 @@ public class FileServiceImpl extends ServiceImpl<FileMapper, File> implements Fi
     public File getByEtagAndUserId(String etag, String userId) {
         return this.getOne(new QueryWrapper<File>()
                 .eq("etag", etag)
-                .eq("user_id", userId)
+                .and(wrapper -> wrapper
+                        .eq("user_id", userId)
+                        .or()
+                        .eq("user_id", "0"))
                 .last("LIMIT 1"));
     }
     @Override

@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.DiscussionTopicMapper, Topic> implements DiscussionService {
 
-    @Autowired
     private final DiscussionTopicMapper discussionTopicMapper;
     private final DiscussionReplyMapper discussionReplyMapper;
 

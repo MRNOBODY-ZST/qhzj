@@ -52,14 +52,10 @@ public class UserController {
     }
 
     @GetMapping
-    public Response<User> getUserInfo(@RequestParam(value = "id") String userId) {
+    public Response<User> getUserInfo() {
         Map<String, Object> claims = ThreadUtils.get();
         String id = (String) claims.get("id");
-        if (id == null || !id.equals(userId)) {
-            return Response.error(ResponseCode.INVALID_CREDENTIALS, "Invalid token");
-        } else {
-            return Response.success(ResponseCode.SUCCESS, "success", userService.getById(id));
-        }
+        return Response.success(ResponseCode.SUCCESS, "success", userService.getById(id));
     }
 
     @PatchMapping

@@ -10,6 +10,7 @@ import cn.edu.shmtu.qhzj.utils.ThreadUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -29,6 +30,12 @@ public class CourseController {
         return Response.success(ResponseCode.SUCCESS, "success", courseService.getById(id));
     }
 
+    @GetMapping("/all")
+    @Permission(minimum = Role.guest)
+    public Response<List<Course>> getAllCourse() {
+        return null;
+    }
+
     @PostMapping
     public Response<Course> postCourse(@RequestBody Course course) {
         courseService.save(course);
@@ -46,4 +53,10 @@ public class CourseController {
             return Response.error(ResponseCode.ERROR, "Permission Denied");
         }
     }
+
+//    @RequestMapping("/user")
+//    public class CourseUserConroller {
+//        @GetMapping
+//        public Response
+//    }
 }
