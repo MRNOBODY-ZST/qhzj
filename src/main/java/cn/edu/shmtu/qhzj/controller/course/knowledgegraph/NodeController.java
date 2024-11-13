@@ -7,8 +7,6 @@ import cn.edu.shmtu.qhzj.service.course.knowledgegraph.NodeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/course/knowledgeGraph/node")
 public class NodeController {
