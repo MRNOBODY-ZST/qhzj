@@ -16,7 +16,6 @@ import com.baomidou.mybatisplus.annotation.TableField;
 @TableName("discussion_topic")
 public class Topic {
     @TableId(type = IdType.AUTO)
-    @TableField("id")
     private Long id;
     
     private String userId;

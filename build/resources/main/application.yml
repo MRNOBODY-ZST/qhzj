@@ -17,6 +17,9 @@ spring:
       username: default
       password: Zcj@050822
       database: 0
+
+
+
   application:
     name: qhzj
 
@@ -27,6 +30,28 @@ minio:
   accessKey: f4tCxxt05BSJGqutXG9K
   secretKey: k7ESJT9fD7h2sGJYWQSyzid1pbpVbDOI8RGlt43P
 
+elasticsearch:
+  cloud_id: 4e7b76d68f354138b7a44901664afb0d:dXMtY2VudHJhbDEuZ2NwLmNsb3VkLmVzLmlvOjQ0MyRjODQ5YjNmNzRiZjM0OTcyYTU1Y2Q2NDQzMGNhMTQwMyQ1NTE1NDcxOWNiYmE0MjQxOWZjNjdiNmRhZTE2ZTYzYw==
+  index_name: test_index
+  user: elastic
+  password: SyLQXBkYCVKLD2uud3NuXMpC
+  embedding_model_name: sentence-transformers/all-mpnet-base-v2
+
+openai:
+  api_key: sk-4L67MDn1tEUkQfsL57DaB28283E84dE7B448559f971d653b
+  api_name: gpt-4o
+  api_url: https://api.openai99.top/v1/chat/completions
+  log-requests: true
+  log-responses: true
+  temperature: 0.9
+
+embeddingModel:
+  path: "F:/Code/qhzj/qhzj/src/main/resources/onnx_model/model.onnx"
+
+
+onnx:
+  model:
+    path: F:/Code/qhzj/qhzj/src/main/resources/onnx_model/model.onnx
 
 # application.yml
 # mybatis-plus:
