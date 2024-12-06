@@ -23,12 +23,7 @@ public class JWTUtils {
         if (token != null && token.startsWith(TOKEN_PREFIX)) {
             actualToken = token.substring(TOKEN_PREFIX.length());
         }
-        try {
-            assert actualToken != null;
-            return JWT.require(Algorithm.HMAC512(JWT_SECRET)).build().verify(actualToken).getClaim("claims").asMap();
-        } catch (Exception e) {
-            log.error("Failed to decode JWT token: {}", e.getMessage());
-            throw e;
-        }
+        assert actualToken != null;
+        return JWT.require(Algorithm.HMAC512(JWT_SECRET)).build().verify(actualToken).getClaim("claims").asMap();
     }
 }
