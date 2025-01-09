@@ -11,14 +11,14 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 @Slf4j
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(Exception.class)
-    public Response<Void> exceptionHandler(Exception e) {
-        return Response.error(ResponseCode.ERROR, e.getMessage());
-    }
+    // @ExceptionHandler(Exception.class)
+    // public Response<Void> exceptionHandler(Exception e) {
+    //     return Response.error(ResponseCode.ERROR, e.getMessage());
+    // }
 
-    @ExceptionHandler(NoResourceFoundException.class)
-    public Response<String> handleNoResourceFoundException(NoResourceFoundException e) {
-        return Response.error(ResponseCode.NOT_FOUND,"Requested Resource Not Found: "+e.getMessage());
-    }
+    // @ExceptionHandler(NoResourceFoundException.class)
+    // public Response<String> handleNoResourceFoundException(NoResourceFoundException e) {
+    //     return Response.error(ResponseCode.NOT_FOUND,"Requested Resource Not Found: "+e.getMessage());
+    // }
 
 }
