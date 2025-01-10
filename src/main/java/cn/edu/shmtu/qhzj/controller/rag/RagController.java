@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/chat")
+@RequestMapping("/api/robot")
 public class RagController {
 
     private final ChatService chatService;
@@ -20,7 +20,7 @@ public class RagController {
         this.chatService = chatService;
     }
 
-    @GetMapping("/ask")
+    @GetMapping
     public Response<String> query(@RequestParam String question) {
 
         String answer = chatService.query(question);
