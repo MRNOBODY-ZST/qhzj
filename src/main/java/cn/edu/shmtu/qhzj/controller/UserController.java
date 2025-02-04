@@ -1,5 +1,6 @@
 package cn.edu.shmtu.qhzj.controller;
 
+import cn.edu.shmtu.qhzj.annotation.AllowAnonymous;
 import cn.edu.shmtu.qhzj.enumerate.RegexPattern;
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
 import cn.edu.shmtu.qhzj.pojo.Response;
@@ -28,6 +29,7 @@ public class UserController {
     }
 
     @PostMapping
+    // @AllowAnonymous
     public Response<Void> register(String id, String username, @Pattern(regexp = RegexPattern.PASSWORD) String password, @Email String email, String role) {
         User user = userService.getById(id);
         if (user == null) {

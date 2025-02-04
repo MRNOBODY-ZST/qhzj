@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
+import java.util.Date;
 
 @Data
 @NoArgsConstructor
@@ -16,7 +16,7 @@ public class Homework {
     private String type;
     private String submissionNum;
     private String resubmit;
-    private LocalDateTime createTime;
-    private LocalDateTime updateTime;
-    private LocalDateTime endTime;
+    private Date createTime;
+    private Date updateTime;
+    private Date endTime;
 }

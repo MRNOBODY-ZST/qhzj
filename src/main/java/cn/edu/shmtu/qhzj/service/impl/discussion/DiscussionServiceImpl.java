@@ -3,7 +3,7 @@ package cn.edu.shmtu.qhzj.service.impl.discussion;
 import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper;
 import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper.DiscussionReplyMapper;
 import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper.DiscussionTopicMapper;
-import cn.edu.shmtu.qhzj.pojo.discussion.Reply;
+import cn.edu.shmtu.qhzj.pojo.discussion.DiscissionReply;
 import cn.edu.shmtu.qhzj.pojo.discussion.Topic;
 import cn.edu.shmtu.qhzj.service.discussion.DiscussionService;
 
@@ -50,8 +50,8 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
     public Topic getOneTopicWithReplies(Long topicId) {
         Topic topic = discussionTopicMapper.selectById(topicId);
         if (topic != null) {
-            List<Reply> replies = discussionReplyMapper.selectList(
-                new QueryWrapper<Reply>()
+            List<DiscissionReply> replies = discussionReplyMapper.selectList(
+                new QueryWrapper<DiscissionReply>()
                     .eq("topic_id", topicId.toString())
                     .orderBy(true, true, "create_time")  // 按创建时间升序排序
             );
@@ -61,6 +61,8 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
         }
         return topic;
     }
+
+
 
     @Override
     public Topic getOneTopic(Long topicId) {
@@ -81,13 +83,9 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
     @Override
     public void  createReply(String user_id, String topic_id, String content) {
         Date formatDateTime = new Date();
-        Reply discussionReplyNew = new Reply( null, user_id , topic_id, content, formatDateTime, formatDateTime);
+        DiscissionReply discussionReplyNew = new DiscissionReply( null, user_id , topic_id, content, formatDateTime, formatDateTime);
         discussionReplyMapper.insert(discussionReplyNew);
         // return discussionReplyMapper.selectList(null);
-
-
- 
-
     }
 
 
