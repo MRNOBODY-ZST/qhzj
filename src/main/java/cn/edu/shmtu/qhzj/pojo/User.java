@@ -1,11 +1,13 @@
 package cn.edu.shmtu.qhzj.pojo;
 
+import java.time.LocalDateTime;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Date;
+
 
 @Data
 @NoArgsConstructor
@@ -22,7 +24,7 @@ public class User {
     private String email;
     private String role;
     private String status;
-    private Date createTime;
-    private Date updateTime;
+    private LocalDateTime createTime;
+    private LocalDateTime updateTime;
 
 }

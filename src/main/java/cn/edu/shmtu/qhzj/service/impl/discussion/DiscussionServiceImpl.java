@@ -33,8 +33,8 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
 
     @Override
     public void createTopic(String user_id, String title, String content, boolean is_open) {
-        Date now = new Date();
-        Topic topic = new Topic(null, user_id, title, content, now, now, is_open, null);
+
+        Topic topic = new Topic(null, user_id, title, content, null, null, is_open, null);
         discussionTopicMapper.insert(topic);
     }
 
@@ -73,8 +73,8 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
     public List<Topic> patchOneTopics(long discussionTopicId ,String user_id, String title, String content, boolean is_open) {
 
        
-        Date updateDateTime = new Date();
-        Topic discussionTopic = new Topic( discussionTopicId, user_id , title, content, null, updateDateTime, true, null);
+
+        Topic discussionTopic = new Topic( discussionTopicId, user_id , title, content, null, null, true, null);
         discussionTopicMapper.updateById(discussionTopic);
         return discussionTopicMapper.selectList(null);
 
@@ -82,8 +82,8 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
 
     @Override
     public void  createReply(String user_id, String topic_id, String content) {
-        Date formatDateTime = new Date();
-        DiscissionReply discussionReplyNew = new DiscissionReply( null, user_id , topic_id, content, formatDateTime, formatDateTime);
+
+        DiscissionReply discussionReplyNew = new DiscissionReply( null, user_id , topic_id, content, null, null);
         discussionReplyMapper.insert(discussionReplyNew);
         // return discussionReplyMapper.selectList(null);
     }

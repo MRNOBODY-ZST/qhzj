@@ -56,14 +56,14 @@ public class GroupDiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Gro
         groupDiscussion.setId(null);
         groupDiscussion.setTitle(title);
         groupDiscussion.setUuid(uuid);
-        groupDiscussion.setCreateTime(now);
-        groupDiscussion.setUpdateTime(now);
+        groupDiscussion.setCreateTime(null);
+        groupDiscussion.setUpdateTime(null);
         GroupDiscussionMapper.insert(groupDiscussion);
         
 
             // 遍历所有成员，为每个成员创建一条记录
         for (GroupDiscussionMember member : groupDiscussionMember) {
-            GroupDiscussionMember groupDiscussionMemberin = new GroupDiscussionMember(null, uuid  , member.getUserId(), now , member.getMemberRole());
+            GroupDiscussionMember groupDiscussionMemberin = new GroupDiscussionMember(null, uuid  , member.getUserId(), null , member.getMemberRole());
             GroupDiscussionMemberMapper.insert(groupDiscussionMemberin);
         }
     }
@@ -116,7 +116,7 @@ public class GroupDiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Gro
 
     public void createGroupDiscussionReply(String userId ,String groupUuid, String content, Boolean multimedia) {
         Date now = new Date();
-        GroupDiscussionContent groupDiscussionContent = new GroupDiscussionContent(null,userId, groupUuid, content, multimedia ,now,now);
+        GroupDiscussionContent groupDiscussionContent = new GroupDiscussionContent(null,userId, groupUuid, content, multimedia ,null,null);
         GroupDiscussionContentMapper.insert(groupDiscussionContent);
 
     }

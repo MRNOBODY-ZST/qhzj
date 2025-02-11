@@ -4,8 +4,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
@@ -16,10 +20,11 @@ import org.checkerframework.checker.units.qual.s;
 @AllArgsConstructor
 @TableName("group_discussion_member")
 public class GroupDiscussionMember {
+    @TableId(value = "id", type = IdType.AUTO)
     private Long id;
     private String groupUuid;
     private String userId;
-    private Date joinTime;
+    private LocalDateTime joinTime;
     private Integer memberRole; //= MemberRole.MEMBER; // 默认普通成员
 
 
