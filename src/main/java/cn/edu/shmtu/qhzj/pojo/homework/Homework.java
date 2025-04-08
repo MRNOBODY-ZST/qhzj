@@ -5,6 +5,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
+import java.util.List;
+
+import com.baomidou.mybatisplus.annotation.TableField;
 
 @Data
 @NoArgsConstructor
@@ -19,4 +22,6 @@ public class Homework {
     private Date createTime;
     private Date updateTime;
     private Date endTime;
+    @TableField(exist = false)
+    private HomeworkMongo homeworkQuestions;
 }

@@ -5,13 +5,20 @@ import torch
 import json
 import os
 
+cwd = os.getcwd()
 # 设置代理
 os.environ['HTTP_PROXY'] = 'http://127.0.0.1:7890'
 os.environ['HTTPS_PROXY'] = 'http://127.0.0.1:7890'
 
 # 模型和输出路径
-model_dir = r"F:\Code\qhzj\qhzj\src\main\resources\models\sentence-transformers\all-mpnet-base-v2"
-output_dir = r"F:\Code\qhzj\qhzj\src\main\resources\onnx_model"
+model_relative_path  = r"src\main\resources\models\sentence-transformers\all-mpnet-base-v2"
+output_relative_path  = r"src\main\resources\onnx_model"
+
+model_dir = os.path.join(cwd, model_relative_path)
+output_dir = os.path.join(cwd, output_relative_path)
+
+print(f"模型路径: {model_dir}")
+print(f"输出路径: {output_dir}")
 os.makedirs(output_dir, exist_ok=True)
 
 # 安装 Git LFS（如果尚未安装）
