@@ -2,7 +2,7 @@ package cn.edu.shmtu.qhzj.controller.discussion;
 
 import cn.edu.shmtu.qhzj.enumerate.ResponseCode;
 import cn.edu.shmtu.qhzj.pojo.Response;
-import cn.edu.shmtu.qhzj.pojo.discussion.Reply;
+import cn.edu.shmtu.qhzj.pojo.discussion.DiscissionReply;
 import cn.edu.shmtu.qhzj.pojo.discussion.Topic;
 import cn.edu.shmtu.qhzj.service.discussion.DiscussionService;
 import cn.edu.shmtu.qhzj.utils.ThreadUtils;
@@ -63,7 +63,7 @@ public class DiscussionController {
 
 
     @PostMapping(value = "/createReply/{topicId}")
-    public Response<Void> createReply( @PathVariable String topicId , @RequestBody Reply reply){
+    public Response<Void> createReply( @PathVariable String topicId , @RequestBody DiscissionReply reply){
         // logger.info("Received POST request to /api/discussion");
 
         Map<String,Object> claims = ThreadUtils.get();

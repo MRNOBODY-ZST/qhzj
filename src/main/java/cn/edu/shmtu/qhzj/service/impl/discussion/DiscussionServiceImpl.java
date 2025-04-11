@@ -3,7 +3,7 @@ package cn.edu.shmtu.qhzj.service.impl.discussion;
 import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper;
 import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper.DiscussionReplyMapper;
 import cn.edu.shmtu.qhzj.mapper.discussion.DiscussionMapper.DiscussionTopicMapper;
-import cn.edu.shmtu.qhzj.pojo.discussion.Reply;
+import cn.edu.shmtu.qhzj.pojo.discussion.DiscissionReply;
 import cn.edu.shmtu.qhzj.pojo.discussion.Topic;
 import cn.edu.shmtu.qhzj.service.discussion.DiscussionService;
 
@@ -33,8 +33,8 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
 
     @Override
     public void createTopic(String user_id, String title, String content, boolean is_open) {
-        Date now = new Date();
-        Topic topic = new Topic(null, user_id, title, content, now, now, is_open, null);
+
+        Topic topic = new Topic(null, user_id, title, content, null, null, is_open, null);
         discussionTopicMapper.insert(topic);
     }
 
@@ -50,8 +50,8 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
     public Topic getOneTopicWithReplies(Long topicId) {
         Topic topic = discussionTopicMapper.selectById(topicId);
         if (topic != null) {
-            List<Reply> replies = discussionReplyMapper.selectList(
-                new QueryWrapper<Reply>()
+            List<DiscissionReply> replies = discussionReplyMapper.selectList(
+                new QueryWrapper<DiscissionReply>()
                     .eq("topic_id", topicId.toString())
                     .orderBy(true, true, "create_time")  // 按创建时间升序排序
             );
@@ -62,6 +62,8 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
         return topic;
     }
 
+
+
     @Override
     public Topic getOneTopic(Long topicId) {
         return discussionTopicMapper.selectById(topicId);
@@ -71,8 +73,8 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
     public List<Topic> patchOneTopics(long discussionTopicId ,String user_id, String title, String content, boolean is_open) {
 
        
-        Date updateDateTime = new Date();
-        Topic discussionTopic = new Topic( discussionTopicId, user_id , title, content, null, updateDateTime, true, null);
+
+        Topic discussionTopic = new Topic( discussionTopicId, user_id , title, content, null, null, true, null);
         discussionTopicMapper.updateById(discussionTopic);
         return discussionTopicMapper.selectList(null);
 
@@ -80,14 +82,10 @@ public class DiscussionServiceImpl extends ServiceImpl<DiscussionMapper.Discussi
 
     @Override
     public void  createReply(String user_id, String topic_id, String content) {
-        Date formatDateTime = new Date();
-        Reply discussionReplyNew = new Reply( null, user_id , topic_id, content, formatDateTime, formatDateTime);
+
+        DiscissionReply discussionReplyNew = new DiscissionReply( null, user_id , topic_id, content, null, null);
         discussionReplyMapper.insert(discussionReplyNew);
         // return discussionReplyMapper.selectList(null);
-
-
- 
-
     }
 
 

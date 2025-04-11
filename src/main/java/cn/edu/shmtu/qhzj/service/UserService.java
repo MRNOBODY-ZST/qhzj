@@ -9,5 +9,5 @@ import jakarta.validation.constraints.Pattern;
 public interface UserService extends IService<User> {
 
     public void register(String id, String username, @Pattern(regexp = RegexPattern.PASSWORD) String password, @Email String email, String role);
-
+    
 }

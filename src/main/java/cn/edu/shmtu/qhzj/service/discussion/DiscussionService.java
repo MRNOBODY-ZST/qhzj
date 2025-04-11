@@ -1,6 +1,6 @@
 package cn.edu.shmtu.qhzj.service.discussion;
 
-import cn.edu.shmtu.qhzj.pojo.discussion.Reply;
+import cn.edu.shmtu.qhzj.pojo.discussion.DiscissionReply;
 import cn.edu.shmtu.qhzj.pojo.discussion.Topic;
 
 

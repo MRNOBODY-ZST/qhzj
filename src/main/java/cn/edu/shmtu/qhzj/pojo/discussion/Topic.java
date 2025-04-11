@@ -35,5 +35,5 @@ public class Topic {
     private boolean isOpen;
     
     @TableField(exist = false)
-    private List<Reply> replies;
+    private List<DiscissionReply> replies;
 }

@@ -1,5 +1,6 @@
 package cn.edu.shmtu.qhzj.service.impl;
 
+import cn.edu.shmtu.qhzj.annotation.AllowAnonymous;
 import cn.edu.shmtu.qhzj.enumerate.RegexPattern;
 import cn.edu.shmtu.qhzj.mapper.UserMapper;
 import cn.edu.shmtu.qhzj.pojo.User;
@@ -10,6 +11,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 
 import java.util.UUID;
 
@@ -24,9 +26,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     @Override
+
     public void register(String id, String username, @Pattern(regexp = RegexPattern.PASSWORD) String password, @Email String email, String role) {
-        User user = new User(id, UUID.randomUUID().toString(), username, null, CryptoUtils.md5Encryption(password), email, role, "1", null, null);
+
+        User user = new User(id, UUID.randomUUID().toString(), username, null, CryptoUtils.md5Encryption(password), email, role, "1", null,null);
         userMapper.insert(user);
     }
+
+    
 
 }
