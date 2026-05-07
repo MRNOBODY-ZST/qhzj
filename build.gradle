@@ -53,7 +53,7 @@ dependencies {
     implementation 'dev.langchain4j:langchain4j-embeddings-all-minilm-l6-v2:0.36.0'
     implementation 'dev.langchain4j:langchain4j-hugging-face:0.36.2'
     implementation 'dev.langchain4j:langchain4j-core:0.36.2'
-    implementation 'co.elastic.clients:elasticsearch-java:8.16.0'
+    implementation 'co.elastic.clients:elasticsearch-java:9.4.0'
     implementation 'org.deeplearning4j:deeplearning4j-core:1.0.0-M2.1'
     implementation 'org.nd4j:nd4j-native-platform:1.0.0-beta7'
     implementation 'com.microsoft.onnxruntime:onnxruntime:1.12.0'
